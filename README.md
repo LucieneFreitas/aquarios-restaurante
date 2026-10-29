@@ -6,7 +6,7 @@ Site institucional do **Aquários Restaurante**: peixe na brasa e frutos do mar 
 
 ## Seções
 - Início (banner com destaques)
-- Cardápio (link para o cardápio completo em `menu-list.html`)
+- Cardápio (link para o cardápio digital em https://aquarios.menudigital.net.br/, atualizado mensalmente)
 - Espaço (carrossel de fotos, pet friendly)
 - Avaliações (Google, Instagram e TikTok)
 - Como Chegar (mapa + endereço)

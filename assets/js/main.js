@@ -6,6 +6,7 @@
 4. salActive ---------(animações de entrada com Sal.js)
 5. backToTopInit -----(botão voltar ao topo com progresso)
 6. preloader ---------(esconde o loader após carregar)
+7. cleanUrls ---------(endereços /espaco em vez de #espaco)
 
 Dependências (ordem no HTML): jquery.min.js -> swiper.js -> sal.min.js -> main.js
 ==================================================*/
@@ -25,6 +26,7 @@ Dependências (ordem no HTML): jquery.min.js -> swiper.js -> sal.min.js -> main.
       imJs.salActive();
       imJs.backToTopInit();
       imJs.preloader();
+      imJs.cleanUrls();
     },
 
     // 1. menu mobile (botão ☰)
@@ -137,6 +139,47 @@ Dependências (ordem no HTML): jquery.min.js -> swiper.js -> sal.min.js -> main.
           preload.classList.add('loaded');
         });
       }
+    },
+
+    // 7. endereços limpos: links "espaco" rolam até #espaco e mostram /espaco
+    // (as pastas inicio/, espaco/ e como-chegar/ redirecionam de volta para cá)
+    cleanUrls: function () {
+      var sections = ['inicio', 'espaco', 'como-chegar'];
+      var base = location.pathname.replace(/[^\/]*$/, '');
+
+      var setUrl = function (id, replace) {
+        try {
+          history[replace ? 'replaceState' : 'pushState'](null, '', base + id);
+        } catch (e) {} // file:// não permite trocar o endereço
+      };
+      var goTo = function (id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView();
+      };
+
+      $('a').filter(function () {
+        return sections.indexOf($(this).attr('href')) > -1;
+      }).on('click', function (event) {
+        var id = $(this).attr('href');
+        event.preventDefault();
+        goTo(id);
+        setUrl(id);
+      });
+
+      // chegou via /espaco -> ../#espaco: troca o # pelo endereço limpo
+      var hash = location.hash.slice(1);
+      if (sections.indexOf(hash) > -1) {
+        setUrl(hash, true);
+        // rola de novo após carregar: banner e imagens mudam a altura da página
+        window.addEventListener('load', function () { goTo(hash); });
+      }
+
+      // voltar/avançar do navegador
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.addEventListener('popstate', function () {
+        var id = location.pathname.slice(base.length);
+        goTo(sections.indexOf(id) > -1 ? id : 'inicio');
+      });
     }
   };
 
