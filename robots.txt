@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lucienefreitas.github.io/aquarios-restaurante/sitemap.xml

@@ -292,35 +292,41 @@ ul ul {
 }
 
 @media only screen and (max-width: 1199px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 64px;
   }
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 54px;
   }
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 40px;
     line-height: 56px;
   }
 }
 @media only screen and (max-width: 767px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 30px;
     line-height: 45px;
   }
 }
 @media only screen and (max-width: 575px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 28px;
     line-height: 36px;
   }
 }
 @media only screen and (max-width: 479px) {
-  h1 {
+  h1,
+  .h1 {
     font-size: 26px;
     line-height: 30px;
   }
@@ -4311,7 +4317,7 @@ body.sal-disabled [data-sal|=flip] {
   justify-content: center;
   align-items: center;
 }
-.rts-marquee-area .marquee .marquee-content .marquee-tag h3 {
+.rts-marquee-area .marquee .marquee-content .marquee-tag .h3 {
   color: #5E5E5E;
   font-size: 130px;
   font-weight: 400;
@@ -6187,7 +6193,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* --- letreiro "Bem-vindo..." menor e responsivo --- */
-.rts-marquee-area .marquee .marquee-content .marquee-tag h3 {
+.rts-marquee-area .marquee .marquee-content .marquee-tag .h3 {
   font-size: clamp(40px, 7vw, 96px);
   line-height: 1.15;
 }
